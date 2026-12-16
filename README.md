@@ -6,7 +6,6 @@
 
 <p align="center">
   <a href="https://primorlee.github.io/solved-jepa-robotics/"><b>Project Page</b></a> ·
-  <a href="https://primorlee.github.io/solved-jepa-robotics/#video"><b>Robotic-Arm Rollouts</b></a> ·
   <a href="https://primorlee.github.io/solved-jepa-robotics/#benchmarks"><b>Interactive Benchmarks</b></a> ·
   <a href="results/benchmarks.md"><b>Full 92-Task Tables</b></a>
 </p>
@@ -123,7 +122,7 @@ python scripts/ablate_cnn_jepa.py --data-dir runs/rgb_dataset --out-dir runs/abl
 
 ## Release Checklist
 
-- [x] Interactive project page & zero-twitch 3×3 robotic-arm closed-loop rollout video ([Project Page](https://primorlee.github.io/solved-jepa-robotics/))
+- [x] Interactive project page & filterable 92-task scoreboard ([Project Page](https://primorlee.github.io/solved-jepa-robotics/))
 - [x] Standalone 2-frame CNN + $\Delta z$ AC-JEPA / SIGReg / SADL training, ablation & evaluation codebase
 - [x] Complete 92-task official closed-loop benchmark tables & structured JSON
 - [ ] Pretrained 7.87M unified visual policy checkpoint & inference notebook

@@ -1,0 +1,10 @@
+torch>=2.3.0
+torchvision>=0.18.0
+numpy>=1.24.0
+Pillow>=10.0.0
+# Optional simulator packages (install whichever benchmarks you evaluate):
+# mani-skill
+# metaworld
+# robosuite
+# gymnasium-robotics
+# dm_control

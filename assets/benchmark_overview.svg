@@ -61,73 +61,73 @@
   <!-- Row 2: Meta-World (41) -->
   <g transform="translate(0, 168)">
     <text x="224" y="15" text-anchor="end" font-size="14" font-weight="700" fill="#1B2E52">Meta-World</text>
-    <text x="224" y="32" text-anchor="end" font-size="11" fill="#64748b">41 tasks · 39/41 ≥80%</text>
+    <text x="224" y="32" text-anchor="end" font-size="11" fill="#64748b">41 tasks · 40/41 ≥80%</text>
     <rect x="238" y="0" width="468.5" height="8" rx="4" fill="#cbd5e1"/>
     <rect x="238" y="10" width="629.0" height="8" rx="4" fill="#93c5fd"/>
-    <rect x="238" y="20" width="639.2" height="16" rx="5" fill="url(#barOfficial)"/>
+    <rect x="238" y="20" width="652.8" height="16" rx="5" fill="url(#barOfficial)"/>
     <line x1="899.0" y1="-2" x2="899.0" y2="38" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>
-    <text x="890" y="33" font-size="15" font-weight="800" fill="#0F766E">94.0%</text>
-    <text x="954" y="33" font-size="12" font-weight="700" fill="#059669">+25.1pp</text>
+    <text x="908" y="33" font-size="15" font-weight="800" fill="#0F766E">96.0%</text>
+    <text x="974" y="33" font-size="12" font-weight="700" fill="#059669">+27.1pp</text>
   </g>
 
   <!-- Row 3: robosuite (2) -->
   <g transform="translate(0, 218)">
     <text x="224" y="15" text-anchor="end" font-size="14" font-weight="700" fill="#1B2E52">robosuite</text>
-    <text x="224" y="32" text-anchor="end" font-size="11" fill="#64748b">2 tasks · UR5e 100%</text>
+    <text x="224" y="32" text-anchor="end" font-size="11" fill="#64748b">2 tasks · both 100%</text>
     <rect x="238" y="0" width="340.0" height="8" rx="4" fill="#cbd5e1"/>
     <rect x="238" y="10" width="425.0" height="8" rx="4" fill="#93c5fd"/>
-    <rect x="238" y="20" width="595.0" height="16" rx="5" fill="url(#barOfficial)"/>
+    <rect x="238" y="20" width="680.0" height="16" rx="5" fill="url(#barOfficial)"/>
     <line x1="918.0" y1="-2" x2="918.0" y2="38" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>
-    <text x="846" y="33" font-size="15" font-weight="800" fill="#0F766E">87.5%</text>
-    <text x="908" y="33" font-size="12" font-weight="700" fill="#059669">+37.5pp</text>
+    <text x="932" y="33" font-size="15" font-weight="800" fill="#0F766E">100.0%</text>
+    <text x="1008" y="33" font-size="12" font-weight="700" fill="#059669">+50.0pp</text>
   </g>
 
   <!-- Row 4: dm_control (14) -->
   <g transform="translate(0, 268)">
     <text x="224" y="15" text-anchor="end" font-size="14" font-weight="700" fill="#1B2E52">dm_control</text>
-    <text x="224" y="32" text-anchor="end" font-size="11" fill="#64748b">14 tasks · 5 at 100%</text>
+    <text x="224" y="32" text-anchor="end" font-size="11" fill="#64748b">14 tasks · 8/14 ≥90%</text>
     <rect x="238" y="0" width="56.4" height="8" rx="4" fill="#cbd5e1"/>
     <rect x="238" y="10" width="329.1" height="8" rx="4" fill="#93c5fd"/>
-    <rect x="238" y="20" width="447.4" height="16" rx="5" fill="url(#barOfficial)"/>
+    <rect x="238" y="20" width="528.4" height="16" rx="5" fill="url(#barOfficial)"/>
     <line x1="898.3" y1="-2" x2="898.3" y2="38" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>
-    <text x="698" y="33" font-size="15" font-weight="800" fill="#0F766E">65.8%</text>
-    <text x="760" y="33" font-size="12" font-weight="700" fill="#059669">+57.6pp</text>
+    <text x="778" y="33" font-size="15" font-weight="800" fill="#0F766E">77.7%</text>
+    <text x="842" y="33" font-size="12" font-weight="700" fill="#059669">+69.4pp</text>
   </g>
 
   <!-- Row 5: Isaac Lab (16) -->
   <g transform="translate(0, 318)">
     <text x="224" y="15" text-anchor="end" font-size="14" font-weight="700" fill="#1B2E52">Isaac Lab</text>
-    <text x="224" y="32" text-anchor="end" font-size="11" fill="#64748b">16 tasks · 7/16 ≥80%</text>
+    <text x="224" y="32" text-anchor="end" font-size="11" fill="#64748b">16 tasks · 7/16 ≥90%</text>
     <rect x="238" y="0" width="152.3" height="8" rx="4" fill="#cbd5e1"/>
     <rect x="238" y="10" width="330.5" height="8" rx="4" fill="#93c5fd"/>
-    <rect x="238" y="20" width="412.8" height="16" rx="5" fill="url(#barOfficial)"/>
+    <rect x="238" y="20" width="503.2" height="16" rx="5" fill="url(#barOfficial)"/>
     <line x1="887.4" y1="-2" x2="887.4" y2="38" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>
-    <text x="664" y="33" font-size="15" font-weight="800" fill="#0F766E">60.7%</text>
-    <text x="726" y="33" font-size="12" font-weight="700" fill="#059669">+38.4pp</text>
+    <text x="754" y="33" font-size="15" font-weight="800" fill="#0F766E">74.0%</text>
+    <text x="818" y="33" font-size="12" font-weight="700" fill="#059669">+51.7pp</text>
   </g>
 
   <!-- Row 6: ManiSkill3 (18) -->
   <g transform="translate(0, 368)">
     <text x="224" y="15" text-anchor="end" font-size="14" font-weight="700" fill="#1B2E52">ManiSkill3</text>
-    <text x="224" y="32" text-anchor="end" font-size="11" fill="#64748b">18 tasks · 5/18 ≥90%</text>
+    <text x="224" y="32" text-anchor="end" font-size="11" fill="#64748b">18 tasks · 8/18 ≥80%</text>
     <rect x="238" y="0" width="128.5" height="8" rx="4" fill="#cbd5e1"/>
     <rect x="238" y="10" width="244.8" height="8" rx="4" fill="#93c5fd"/>
-    <rect x="238" y="20" width="319.6" height="16" rx="5" fill="url(#barOfficial)"/>
+    <rect x="238" y="20" width="408.0" height="16" rx="5" fill="url(#barOfficial)"/>
     <line x1="903.0" y1="-2" x2="903.0" y2="38" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2"/>
-    <text x="570" y="33" font-size="15" font-weight="800" fill="#0F766E">47.0%</text>
-    <text x="632" y="33" font-size="12" font-weight="700" fill="#059669">+28.1pp</text>
+    <text x="658" y="33" font-size="15" font-weight="800" fill="#0F766E">60.0%</text>
+    <text x="722" y="33" font-size="12" font-weight="700" fill="#059669">+41.1pp</text>
   </g>
 
   <!-- Official 6-Sim Total Highlight Row -->
   <rect x="24" y="414" width="1072" height="46" rx="10" fill="#E6F7F5" stroke="#99f6e4" stroke-width="1.4"/>
   <g transform="translate(0, 419)">
     <text x="224" y="16" text-anchor="end" font-size="14.5" font-weight="800" fill="#1B2E52">Official 6-Sim Total</text>
-    <text x="224" y="33" text-anchor="end" font-size="11" font-weight="700" fill="#0F766E">92 tasks · 61/92 ≥80%</text>
+    <text x="224" y="33" text-anchor="end" font-size="11" font-weight="700" fill="#0F766E">92 tasks · 66/92 ≥80%</text>
     <rect x="238" y="2" width="285.6" height="7" rx="3.5" fill="#94a3b8"/>
     <rect x="238" y="11" width="452.2" height="7" rx="3.5" fill="#60a5fa"/>
-    <rect x="238" y="20" width="508.0" height="16" rx="5" fill="url(#barTotal)"/>
+    <rect x="238" y="20" width="561.0" height="16" rx="5" fill="url(#barTotal)"/>
     <line x1="898.3" y1="0" x2="898.3" y2="37" stroke="#475569" stroke-width="2" stroke-dasharray="3 2"/>
-    <text x="758" y="33" font-size="16" font-weight="900" fill="#1B2E52">74.7%</text>
-    <text x="826" y="33" font-size="13" font-weight="800" fill="#059669">(+32.7pp)</text>
+    <text x="812" y="33" font-size="16" font-weight="900" fill="#1B2E52">82.5%</text>
+    <text x="880" y="33" font-size="13" font-weight="800" fill="#059669">(+40.5pp)</text>
   </g>
 </svg>

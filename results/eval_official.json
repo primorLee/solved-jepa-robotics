@@ -4,11 +4,12 @@
         "split":  "official",
         "name":  "cartpole:balance",
         "env_id":  "cartpole:balance",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  0.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  32
     },
     {
@@ -16,11 +17,12 @@
         "split":  "official",
         "name":  "cartpole:balance_sparse",
         "env_id":  "cartpole:balance_sparse",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  0.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  32
     },
     {
@@ -28,11 +30,12 @@
         "split":  "official",
         "name":  "cartpole:swingup",
         "env_id":  "cartpole:swingup",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  0.0,
-        "v2_r0":  0.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  100.0,
+        "v2_r0":  0,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  100,
         "episodes":  32
     },
     {
@@ -40,10 +43,11 @@
         "split":  "official",
         "name":  "cheetah:run",
         "env_id":  "cheetah:run",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  0.0,
         "v2_r0":  93.8,
-        "v2_r1":  100.0,
+        "v2_r1":  100,
+        "v2_dagger":  100,
         "gain_r0_r1":  6.2,
         "episodes":  32
     },
@@ -54,9 +58,10 @@
         "env_id":  "point_mass:easy",
         "expert":  96.9,
         "v1_r0":  12.5,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  32
     },
     {
@@ -64,10 +69,11 @@
         "split":  "official",
         "name":  "ball_in_cup:catch",
         "env_id":  "ball_in_cup:catch",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  28.1,
         "v2_r0":  37.5,
         "v2_r1":  96.9,
+        "v2_dagger":  96.9,
         "gain_r0_r1":  59.4,
         "episodes":  32
     },
@@ -79,8 +85,9 @@
         "expert":  90.6,
         "v1_r0":  31.2,
         "v2_r0":  68.8,
-        "v2_r1":  84.4,
-        "gain_r0_r1":  15.6,
+        "v2_r1":  90.6,
+        "v2_dagger":  84.4,
+        "gain_r0_r1":  21.8,
         "episodes":  32
     },
     {
@@ -91,8 +98,9 @@
         "expert":  96.9,
         "v1_r0":  37.5,
         "v2_r0":  78.1,
-        "v2_r1":  81.2,
-        "gain_r0_r1":  3.1,
+        "v2_r1":  90.6,
+        "v2_dagger":  81.2,
+        "gain_r0_r1":  12.5,
         "episodes":  32
     },
     {
@@ -104,6 +112,7 @@
         "v1_r0":  0.0,
         "v2_r0":  6.2,
         "v2_r1":  65.6,
+        "v2_dagger":  65.6,
         "gain_r0_r1":  59.4,
         "episodes":  32
     },
@@ -115,8 +124,9 @@
         "expert":  87.5,
         "v1_r0":  3.1,
         "v2_r0":  56.2,
-        "v2_r1":  56.2,
-        "gain_r0_r1":  0.0,
+        "v2_r1":  71.9,
+        "v2_dagger":  56.2,
+        "gain_r0_r1":  15.7,
         "episodes":  32
     },
     {
@@ -124,11 +134,12 @@
         "split":  "official",
         "name":  "dog:walk",
         "env_id":  "dog:walk",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  0.0,
         "v2_r0":  9.4,
-        "v2_r1":  21.9,
-        "gain_r0_r1":  12.5,
+        "v2_r1":  71.9,
+        "v2_dagger":  21.9,
+        "gain_r0_r1":  62.5,
         "episodes":  32
     },
     {
@@ -136,11 +147,12 @@
         "split":  "official",
         "name":  "dog:trot",
         "env_id":  "dog:trot",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  3.1,
         "v2_r0":  21.9,
-        "v2_r1":  9.4,
-        "gain_r0_r1":  -12.5,
+        "v2_r1":  62.5,
+        "v2_dagger":  9.4,
+        "gain_r0_r1":  40.6,
         "episodes":  32
     },
     {
@@ -151,8 +163,9 @@
         "expert":  96.9,
         "v1_r0":  0.0,
         "v2_r0":  3.1,
-        "v2_r1":  3.1,
-        "gain_r0_r1":  0.0,
+        "v2_r1":  25,
+        "v2_dagger":  3.1,
+        "gain_r0_r1":  21.9,
         "episodes":  32
     },
     {
@@ -163,8 +176,9 @@
         "expert":  96.9,
         "v1_r0":  0.0,
         "v2_r0":  3.1,
-        "v2_r1":  3.1,
-        "gain_r0_r1":  0.0,
+        "v2_r1":  12.5,
+        "v2_dagger":  3.1,
+        "gain_r0_r1":  9.4,
         "episodes":  32
     },
     {
@@ -172,11 +186,12 @@
         "split":  "official",
         "name":  "FetchReachDense-v4",
         "env_id":  "FetchReachDense-v4",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  98.4,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -184,10 +199,11 @@
         "split":  "official",
         "name":  "Isaac-AutoMate-Assembly-Direct-v0",
         "env_id":  "Isaac-AutoMate-Assembly-Direct-v0",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
         "v2_r0":  98.4,
-        "v2_r1":  100.0,
+        "v2_r1":  100,
+        "v2_dagger":  100,
         "gain_r0_r1":  1.6,
         "episodes":  64
     },
@@ -196,10 +212,11 @@
         "split":  "official",
         "name":  "Isaac-Open-Drawer-OpenArm-v0",
         "env_id":  "Isaac-Open-Drawer-OpenArm-v0",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  3.1,
         "v2_r0":  84.4,
-        "v2_r1":  100.0,
+        "v2_r1":  100,
+        "v2_dagger":  100,
         "gain_r0_r1":  15.6,
         "episodes":  64
     },
@@ -211,8 +228,9 @@
         "expert":  98.4,
         "v1_r0":  50.0,
         "v2_r0":  60.9,
-        "v2_r1":  95.3,
-        "gain_r0_r1":  34.4,
+        "v2_r1":  96.9,
+        "v2_dagger":  95.3,
+        "gain_r0_r1":  36,
         "episodes":  64
     },
     {
@@ -220,11 +238,12 @@
         "split":  "official",
         "name":  "Isaac-Forge-GearMesh-Direct-v0",
         "env_id":  "Isaac-Forge-GearMesh-Direct-v0",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  65.6,
         "v2_r0":  65.6,
-        "v2_r1":  89.1,
-        "gain_r0_r1":  23.4,
+        "v2_r1":  90.6,
+        "v2_dagger":  89.1,
+        "gain_r0_r1":  25,
         "episodes":  64
     },
     {
@@ -235,8 +254,9 @@
         "expert":  79.7,
         "v1_r0":  42.2,
         "v2_r0":  65.6,
-        "v2_r1":  89.1,
-        "gain_r0_r1":  23.4,
+        "v2_r1":  79.7,
+        "v2_dagger":  89.1,
+        "gain_r0_r1":  14.1,
         "episodes":  64
     },
     {
@@ -244,11 +264,12 @@
         "split":  "official",
         "name":  "Isaac-Open-Drawer-Franka-v0",
         "env_id":  "Isaac-Open-Drawer-Franka-v0",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  15.6,
-        "v2_r0":  75.0,
-        "v2_r1":  85.9,
-        "gain_r0_r1":  10.9,
+        "v2_r0":  75,
+        "v2_r1":  100,
+        "v2_dagger":  85.9,
+        "gain_r0_r1":  25,
         "episodes":  64
     },
     {
@@ -259,8 +280,9 @@
         "expert":  90.6,
         "v1_r0":  6.2,
         "v2_r0":  85.9,
-        "v2_r1":  82.8,
-        "gain_r0_r1":  -3.1,
+        "v2_r1":  90.6,
+        "v2_dagger":  82.8,
+        "gain_r0_r1":  4.7,
         "episodes":  64
     },
     {
@@ -271,8 +293,9 @@
         "expert":  95.3,
         "v1_r0":  34.4,
         "v2_r0":  65.6,
-        "v2_r1":  70.3,
-        "gain_r0_r1":  4.7,
+        "v2_r1":  75,
+        "v2_dagger":  70.3,
+        "gain_r0_r1":  9.4,
         "episodes":  64
     },
     {
@@ -284,7 +307,8 @@
         "v1_r0":  6.2,
         "v2_r0":  62.5,
         "v2_r1":  68.8,
-        "gain_r0_r1":  6.2,
+        "v2_dagger":  68.8,
+        "gain_r0_r1":  6.3,
         "episodes":  64
     },
     {
@@ -295,8 +319,9 @@
         "expert":  98.4,
         "v1_r0":  3.1,
         "v2_r0":  10.9,
-        "v2_r1":  67.2,
-        "gain_r0_r1":  56.2,
+        "v2_r1":  95.3,
+        "v2_dagger":  67.2,
+        "gain_r0_r1":  84.4,
         "episodes":  64
     },
     {
@@ -307,8 +332,9 @@
         "expert":  92.2,
         "v1_r0":  9.4,
         "v2_r0":  51.6,
-        "v2_r1":  54.7,
-        "gain_r0_r1":  3.1,
+        "v2_r1":  68.8,
+        "v2_dagger":  54.7,
+        "gain_r0_r1":  17.2,
         "episodes":  64
     },
     {
@@ -319,8 +345,9 @@
         "expert":  96.9,
         "v1_r0":  18.8,
         "v2_r0":  37.5,
-        "v2_r1":  50.0,
-        "gain_r0_r1":  12.5,
+        "v2_r1":  70.3,
+        "v2_dagger":  50,
+        "gain_r0_r1":  32.8,
         "episodes":  64
     },
     {
@@ -331,8 +358,9 @@
         "expert":  93.8,
         "v1_r0":  1.6,
         "v2_r0":  7.8,
-        "v2_r1":  12.5,
-        "gain_r0_r1":  4.7,
+        "v2_r1":  48.4,
+        "v2_dagger":  12.5,
+        "gain_r0_r1":  40.6,
         "episodes":  64
     },
     {
@@ -340,11 +368,12 @@
         "split":  "official",
         "name":  "Isaac-Reach-UR10-v0",
         "env_id":  "Isaac-Reach-UR10-v0",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  0.0,
-        "v2_r0":  0.0,
-        "v2_r1":  4.7,
-        "gain_r0_r1":  4.7,
+        "v2_r0":  0,
+        "v2_r1":  28.1,
+        "v2_dagger":  4.7,
+        "gain_r0_r1":  28.1,
         "episodes":  64
     },
     {
@@ -355,8 +384,9 @@
         "expert":  87.5,
         "v1_r0":  1.6,
         "v2_r0":  6.2,
-        "v2_r1":  1.6,
-        "gain_r0_r1":  -4.7,
+        "v2_r1":  42.2,
+        "v2_dagger":  1.6,
+        "gain_r0_r1":  36,
         "episodes":  64
     },
     {
@@ -366,9 +396,10 @@
         "env_id":  "Isaac-Lift-Cube-Franka-v0",
         "expert":  96.9,
         "v1_r0":  0.0,
-        "v2_r0":  0.0,
-        "v2_r1":  0.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  0,
+        "v2_r1":  29.7,
+        "v2_dagger":  0,
+        "gain_r0_r1":  29.7,
         "episodes":  64
     },
     {
@@ -376,11 +407,12 @@
         "split":  "official",
         "name":  "PullCube-v1 (Panda)",
         "env_id":  "PullCube-v1",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  93.8,
         "v2_r0":  99.2,
-        "v2_r1":  99.2,
-        "gain_r0_r1":  0.0,
+        "v2_r1":  100,
+        "v2_dagger":  99.2,
+        "gain_r0_r1":  0.8,
         "episodes":  128
     },
     {
@@ -392,7 +424,8 @@
         "v1_r0":  93.0,
         "v2_r0":  96.9,
         "v2_r1":  98.4,
-        "gain_r0_r1":  1.6,
+        "v2_dagger":  98.4,
+        "gain_r0_r1":  1.5,
         "episodes":  128
     },
     {
@@ -400,11 +433,12 @@
         "split":  "official",
         "name":  "PickCubeWidowXAI-v1",
         "env_id":  "PickCubeWidowXAI-v1",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  14.1,
         "v2_r0":  93.8,
-        "v2_r1":  97.7,
-        "gain_r0_r1":  3.9,
+        "v2_r1":  99.2,
+        "v2_dagger":  97.7,
+        "gain_r0_r1":  5.4,
         "episodes":  128
     },
     {
@@ -412,11 +446,12 @@
         "split":  "official",
         "name":  "PickCube-v1 (Panda)",
         "env_id":  "PickCube-v1",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  7.8,
         "v2_r0":  68.8,
-        "v2_r1":  94.5,
-        "gain_r0_r1":  25.8,
+        "v2_r1":  98.4,
+        "v2_dagger":  94.5,
+        "gain_r0_r1":  29.6,
         "episodes":  128
     },
     {
@@ -427,8 +462,9 @@
         "expert":  98.4,
         "v1_r0":  25.0,
         "v2_r0":  73.4,
-        "v2_r1":  90.6,
-        "gain_r0_r1":  17.2,
+        "v2_r1":  96.1,
+        "v2_dagger":  90.6,
+        "gain_r0_r1":  22.7,
         "episodes":  128
     },
     {
@@ -436,11 +472,12 @@
         "split":  "official",
         "name":  "PickSingleYCB-v1 (YCB Softball)",
         "env_id":  "PickSingleYCB-v1",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  null,
         "v2_r0":  5.5,
-        "v2_r1":  78.9,
-        "gain_r0_r1":  73.4,
+        "v2_r1":  94.5,
+        "v2_dagger":  78.9,
+        "gain_r0_r1":  89,
         "episodes":  128
     },
     {
@@ -451,8 +488,9 @@
         "expert":  99.2,
         "v1_r0":  2.3,
         "v2_r0":  60.2,
-        "v2_r1":  72.7,
-        "gain_r0_r1":  12.5,
+        "v2_r1":  89.1,
+        "v2_dagger":  72.7,
+        "gain_r0_r1":  28.9,
         "episodes":  128
     },
     {
@@ -460,11 +498,12 @@
         "split":  "official",
         "name":  "PokeCube-v1 (Panda)",
         "env_id":  "PokeCube-v1",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  34.4,
         "v2_r0":  35.9,
-        "v2_r1":  62.5,
-        "gain_r0_r1":  26.6,
+        "v2_r1":  68,
+        "v2_dagger":  62.5,
+        "gain_r0_r1":  32.1,
         "episodes":  128
     },
     {
@@ -475,8 +514,9 @@
         "expert":  99.2,
         "v1_r0":  3.9,
         "v2_r0":  33.6,
-        "v2_r1":  39.1,
-        "gain_r0_r1":  5.5,
+        "v2_r1":  78.9,
+        "v2_dagger":  39.1,
+        "gain_r0_r1":  45.3,
         "episodes":  128
     },
     {
@@ -486,9 +526,10 @@
         "env_id":  "RollBall-v1",
         "expert":  91.4,
         "v1_r0":  28.9,
-        "v2_r0":  32.0,
-        "v2_r1":  37.5,
-        "gain_r0_r1":  5.5,
+        "v2_r0":  32,
+        "v2_r1":  40.6,
+        "v2_dagger":  37.5,
+        "gain_r0_r1":  8.6,
         "episodes":  128
     },
     {
@@ -499,8 +540,9 @@
         "expert":  99.2,
         "v1_r0":  2.3,
         "v2_r0":  18.8,
-        "v2_r1":  27.3,
-        "gain_r0_r1":  8.6,
+        "v2_r1":  93.8,
+        "v2_dagger":  27.3,
+        "gain_r0_r1":  75,
         "episodes":  128
     },
     {
@@ -511,8 +553,9 @@
         "expert":  97.7,
         "v1_r0":  0.0,
         "v2_r0":  2.3,
-        "v2_r1":  22.7,
-        "gain_r0_r1":  20.3,
+        "v2_r1":  61.7,
+        "v2_dagger":  22.7,
+        "gain_r0_r1":  59.4,
         "episodes":  128
     },
     {
@@ -523,8 +566,9 @@
         "expert":  95.3,
         "v1_r0":  15.6,
         "v2_r0":  23.4,
-        "v2_r1":  14.8,
-        "gain_r0_r1":  -8.6,
+        "v2_r1":  40.6,
+        "v2_dagger":  14.8,
+        "gain_r0_r1":  17.2,
         "episodes":  128
     },
     {
@@ -535,8 +579,9 @@
         "expert":  97.7,
         "v1_r0":  0.0,
         "v2_r0":  1.6,
-        "v2_r1":  9.4,
-        "gain_r0_r1":  7.8,
+        "v2_r1":  5.5,
+        "v2_dagger":  9.4,
+        "gain_r0_r1":  3.9,
         "episodes":  128
     },
     {
@@ -547,8 +592,9 @@
         "expert":  95.3,
         "v1_r0":  0.0,
         "v2_r0":  2.3,
-        "v2_r1":  0.8,
-        "gain_r0_r1":  -1.6,
+        "v2_r1":  1.6,
+        "v2_dagger":  0.8,
+        "gain_r0_r1":  -0.7,
         "episodes":  128
     },
     {
@@ -556,11 +602,12 @@
         "split":  "official",
         "name":  "DrawTriangle-v1",
         "env_id":  "DrawTriangle-v1",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  0.0,
-        "v2_r0":  0.0,
-        "v2_r1":  0.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  0,
+        "v2_r1":  14.1,
+        "v2_dagger":  0,
+        "gain_r0_r1":  14.1,
         "episodes":  64
     },
     {
@@ -570,9 +617,10 @@
         "env_id":  "PlugCharger-v1",
         "expert":  98.4,
         "v1_r0":  0.0,
-        "v2_r0":  0.0,
-        "v2_r1":  0.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  0,
+        "v2_r1":  0,
+        "v2_dagger":  0,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -582,9 +630,10 @@
         "env_id":  "StackPyramid-v1",
         "expert":  89.1,
         "v1_r0":  0.0,
-        "v2_r0":  0.0,
-        "v2_r1":  0.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  0,
+        "v2_r1":  0,
+        "v2_dagger":  0,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -592,11 +641,12 @@
         "split":  "official",
         "name":  "button-press-topdown-v3",
         "env_id":  "button-press-topdown-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -604,11 +654,12 @@
         "split":  "official",
         "name":  "button-press-v3",
         "env_id":  "button-press-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -616,11 +667,12 @@
         "split":  "official",
         "name":  "coffee-button-v3",
         "env_id":  "coffee-button-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -628,11 +680,12 @@
         "split":  "official",
         "name":  "door-close-v3",
         "env_id":  "door-close-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -643,8 +696,9 @@
         "expert":  98.4,
         "v1_r0":  87.5,
         "v2_r0":  95.3,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  4.7,
+        "v2_r1":  98.4,
+        "v2_dagger":  100,
+        "gain_r0_r1":  3.1,
         "episodes":  64
     },
     {
@@ -652,11 +706,12 @@
         "split":  "official",
         "name":  "door-unlock-v3",
         "env_id":  "door-unlock-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  59.4,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -664,11 +719,12 @@
         "split":  "official",
         "name":  "drawer-close-v3",
         "env_id":  "drawer-close-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -676,11 +732,12 @@
         "split":  "official",
         "name":  "drawer-open-v3",
         "env_id":  "drawer-open-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  98.4,
+        "v2_dagger":  100,
+        "gain_r0_r1":  -1.6,
         "episodes":  64
     },
     {
@@ -688,11 +745,12 @@
         "split":  "official",
         "name":  "faucet-open-v3",
         "env_id":  "faucet-open-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -700,11 +758,12 @@
         "split":  "official",
         "name":  "handle-pull-side-v3",
         "env_id":  "handle-pull-side-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  53.1,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -712,11 +771,12 @@
         "split":  "official",
         "name":  "handle-pull-v3",
         "env_id":  "handle-pull-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  18.8,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -724,11 +784,12 @@
         "split":  "official",
         "name":  "lever-pull-v3",
         "env_id":  "lever-pull-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  96.9,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  98.4,
+        "v2_dagger":  100,
+        "gain_r0_r1":  -1.6,
         "episodes":  64
     },
     {
@@ -736,11 +797,12 @@
         "split":  "official",
         "name":  "peg-unplug-side-v3",
         "env_id":  "peg-unplug-side-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  59.4,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -748,11 +810,12 @@
         "split":  "official",
         "name":  "plate-slide-back-side-v3",
         "env_id":  "plate-slide-back-side-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -760,11 +823,12 @@
         "split":  "official",
         "name":  "plate-slide-back-v3",
         "env_id":  "plate-slide-back-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -772,11 +836,12 @@
         "split":  "official",
         "name":  "plate-slide-side-v3",
         "env_id":  "plate-slide-side-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  96.9,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -784,11 +849,12 @@
         "split":  "official",
         "name":  "plate-slide-v3",
         "env_id":  "plate-slide-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -798,9 +864,10 @@
         "env_id":  "push-wall-v3",
         "expert":  98.4,
         "v1_r0":  31.2,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -808,11 +875,12 @@
         "split":  "official",
         "name":  "window-close-v3",
         "env_id":  "window-close-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  0.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -820,11 +888,12 @@
         "split":  "official",
         "name":  "faucet-close-v3",
         "env_id":  "faucet-close-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  100.0,
         "v2_r0":  95.3,
-        "v2_r1":  98.4,
-        "gain_r0_r1":  3.1,
+        "v2_r1":  100,
+        "v2_dagger":  98.4,
+        "gain_r0_r1":  4.7,
         "episodes":  64
     },
     {
@@ -832,11 +901,12 @@
         "split":  "official",
         "name":  "sweep-v3",
         "env_id":  "sweep-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  34.4,
-        "v2_r0":  100.0,
-        "v2_r1":  98.4,
-        "gain_r0_r1":  -1.6,
+        "v2_r0":  100,
+        "v2_r1":  96.9,
+        "v2_dagger":  98.4,
+        "gain_r0_r1":  -3.1,
         "episodes":  64
     },
     {
@@ -846,9 +916,10 @@
         "env_id":  "reach-wall-v3",
         "expert":  96.9,
         "v1_r0":  100.0,
-        "v2_r0":  100.0,
-        "v2_r1":  96.9,
-        "gain_r0_r1":  -3.1,
+        "v2_r0":  100,
+        "v2_r1":  98.4,
+        "v2_dagger":  96.9,
+        "gain_r0_r1":  -1.6,
         "episodes":  64
     },
     {
@@ -860,7 +931,8 @@
         "v1_r0":  50.0,
         "v2_r0":  73.4,
         "v2_r1":  96.9,
-        "gain_r0_r1":  23.4,
+        "v2_dagger":  96.9,
+        "gain_r0_r1":  23.5,
         "episodes":  64
     },
     {
@@ -872,6 +944,7 @@
         "v1_r0":  100.0,
         "v2_r0":  98.4,
         "v2_r1":  95.3,
+        "v2_dagger":  95.3,
         "gain_r0_r1":  -3.1,
         "episodes":  64
     },
@@ -880,11 +953,12 @@
         "split":  "official",
         "name":  "reach-v3",
         "env_id":  "reach-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  68.8,
         "v2_r0":  98.4,
-        "v2_r1":  95.3,
-        "gain_r0_r1":  -3.1,
+        "v2_r1":  98.4,
+        "v2_dagger":  95.3,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -895,8 +969,9 @@
         "expert":  95.3,
         "v1_r0":  93.8,
         "v2_r0":  95.3,
-        "v2_r1":  95.3,
-        "gain_r0_r1":  0.0,
+        "v2_r1":  96.9,
+        "v2_dagger":  95.3,
+        "gain_r0_r1":  1.6,
         "episodes":  64
     },
     {
@@ -907,8 +982,9 @@
         "expert":  92.2,
         "v1_r0":  96.9,
         "v2_r0":  89.1,
-        "v2_r1":  93.8,
-        "gain_r0_r1":  4.7,
+        "v2_r1":  98.4,
+        "v2_dagger":  93.8,
+        "gain_r0_r1":  9.3,
         "episodes":  64
     },
     {
@@ -919,8 +995,9 @@
         "expert":  95.3,
         "v1_r0":  100.0,
         "v2_r0":  92.2,
-        "v2_r1":  93.8,
-        "gain_r0_r1":  1.6,
+        "v2_r1":  98.4,
+        "v2_dagger":  93.8,
+        "gain_r0_r1":  6.2,
         "episodes":  64
     },
     {
@@ -931,8 +1008,9 @@
         "expert":  95.3,
         "v1_r0":  21.9,
         "v2_r0":  81.2,
-        "v2_r1":  92.2,
-        "gain_r0_r1":  10.9,
+        "v2_r1":  95.3,
+        "v2_dagger":  92.2,
+        "gain_r0_r1":  14.1,
         "episodes":  64
     },
     {
@@ -943,8 +1021,9 @@
         "expert":  93.8,
         "v1_r0":  87.5,
         "v2_r0":  85.9,
-        "v2_r1":  92.2,
-        "gain_r0_r1":  6.2,
+        "v2_r1":  98.4,
+        "v2_dagger":  92.2,
+        "gain_r0_r1":  12.5,
         "episodes":  64
     },
     {
@@ -952,11 +1031,12 @@
         "split":  "official",
         "name":  "pick-place-v3",
         "env_id":  "pick-place-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  12.5,
         "v2_r0":  95.3,
-        "v2_r1":  92.2,
-        "gain_r0_r1":  -3.1,
+        "v2_r1":  95.3,
+        "v2_dagger":  92.2,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -967,8 +1047,9 @@
         "expert":  87.5,
         "v1_r0":  59.4,
         "v2_r0":  92.2,
-        "v2_r1":  90.6,
-        "gain_r0_r1":  -1.6,
+        "v2_r1":  92.2,
+        "v2_dagger":  90.6,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -979,8 +1060,9 @@
         "expert":  92.2,
         "v1_r0":  15.6,
         "v2_r0":  87.5,
-        "v2_r1":  90.6,
-        "gain_r0_r1":  3.1,
+        "v2_r1":  96.9,
+        "v2_dagger":  90.6,
+        "gain_r0_r1":  9.4,
         "episodes":  64
     },
     {
@@ -992,6 +1074,7 @@
         "v1_r0":  65.6,
         "v2_r0":  95.3,
         "v2_r1":  87.5,
+        "v2_dagger":  87.5,
         "gain_r0_r1":  -7.8,
         "episodes":  64
     },
@@ -1003,8 +1086,9 @@
         "expert":  93.8,
         "v1_r0":  50.0,
         "v2_r0":  82.8,
-        "v2_r1":  85.9,
-        "gain_r0_r1":  3.1,
+        "v2_r1":  93.8,
+        "v2_dagger":  85.9,
+        "gain_r0_r1":  11,
         "episodes":  64
     },
     {
@@ -1015,8 +1099,9 @@
         "expert":  85.9,
         "v1_r0":  15.6,
         "v2_r0":  84.4,
-        "v2_r1":  85.9,
-        "gain_r0_r1":  1.6,
+        "v2_r1":  82.8,
+        "v2_dagger":  85.9,
+        "gain_r0_r1":  -1.6,
         "episodes":  64
     },
     {
@@ -1024,11 +1109,12 @@
         "split":  "official",
         "name":  "bin-picking-v3",
         "env_id":  "bin-picking-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  12.5,
         "v2_r0":  92.2,
-        "v2_r1":  84.4,
-        "gain_r0_r1":  -7.8,
+        "v2_r1":  100,
+        "v2_dagger":  84.4,
+        "gain_r0_r1":  7.8,
         "episodes":  64
     },
     {
@@ -1039,8 +1125,9 @@
         "expert":  92.2,
         "v1_r0":  40.6,
         "v2_r0":  81.2,
-        "v2_r1":  84.4,
-        "gain_r0_r1":  3.1,
+        "v2_r1":  90.6,
+        "v2_dagger":  84.4,
+        "gain_r0_r1":  9.4,
         "episodes":  64
     },
     {
@@ -1051,8 +1138,9 @@
         "expert":  96.9,
         "v1_r0":  25.0,
         "v2_r0":  87.5,
-        "v2_r1":  82.8,
-        "gain_r0_r1":  -4.7,
+        "v2_r1":  87.5,
+        "v2_dagger":  82.8,
+        "gain_r0_r1":  0,
         "episodes":  64
     },
     {
@@ -1060,11 +1148,12 @@
         "split":  "official",
         "name":  "hammer-v3",
         "env_id":  "hammer-v3",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  31.2,
         "v2_r0":  56.2,
-        "v2_r1":  78.1,
-        "gain_r0_r1":  21.9,
+        "v2_r1":  89.1,
+        "v2_dagger":  78.1,
+        "gain_r0_r1":  32.9,
         "episodes":  64
     },
     {
@@ -1075,8 +1164,9 @@
         "expert":  85.9,
         "v1_r0":  40.6,
         "v2_r0":  32.8,
-        "v2_r1":  42.2,
-        "gain_r0_r1":  9.4,
+        "v2_r1":  51.6,
+        "v2_dagger":  42.2,
+        "gain_r0_r1":  18.8,
         "episodes":  64
     },
     {
@@ -1084,11 +1174,12 @@
         "split":  "official",
         "name":  "Lift (UR5e)",
         "env_id":  "Lift",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  25.0,
-        "v2_r0":  25.0,
-        "v2_r1":  100.0,
-        "gain_r0_r1":  75.0,
+        "v2_r0":  25,
+        "v2_r1":  100,
+        "v2_dagger":  100,
+        "gain_r0_r1":  75,
         "episodes":  32
     },
     {
@@ -1096,11 +1187,12 @@
         "split":  "official",
         "name":  "Door (Kinova3)",
         "env_id":  "Door",
-        "expert":  100.0,
+        "expert":  100,
         "v1_r0":  75.0,
-        "v2_r0":  100.0,
-        "v2_r1":  75.0,
-        "gain_r0_r1":  -25.0,
+        "v2_r0":  100,
+        "v2_r1":  100,
+        "v2_dagger":  75,
+        "gain_r0_r1":  0,
         "episodes":  32
     }
 ]

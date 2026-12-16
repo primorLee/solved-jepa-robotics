@@ -16,7 +16,7 @@
 
 **One 7.87M scratch-trained 2-frame CNN (`31.1 MB`) controls robotic arms across 6 heterogeneous physics simulators directly from raw `128×128` RGB — with zero inference overhead from Solved-JEPA representation training.**
 
-Built on **Solved-JEPA** representation primitives (**Tangent-Bundle $\Delta z$ AC-JEPA + SIGReg + SADL**) attached strictly during training and stripped at export, a single unified visual policy (`0.78M` shared 4-layer CNN + `0.75M` shared MLP base + `35.8K` low-rank delta per task) achieves **74.7% closed-loop success across 92 official benchmark tasks** (`61/92 ≥ 80%`, `49/92 ≥ 90%`, **28 tasks at 100%**): **100.0%** on Gymnasium-Robotics, **94.0%** on Meta-World (41 tasks), **87.5%** on robosuite (`100.0%` Lift-UR5e), **65.8%** on dm_control, **60.7%** on Isaac Lab (`100.0%` AutoMate Assembly & Open-Drawer-OpenArm, `95.3%` Forge NutThread), and up to **99.2% / 98.4% / 97.7%** on ManiSkill3 (`PullCube` / `PushCube` / `PickCubeWidowX`), while holding visual encoder effective rank at **`erank(H) = 149–163`** across DAgger rounds.
+Built on **Solved-JEPA** representation primitives (**Tangent-Bundle $\Delta z$ AC-JEPA + SIGReg + SADL**) attached strictly during training and stripped at export, a single unified visual policy (`0.78M` shared 4-layer CNN + `0.75M` shared MLP base + `35.8K` low-rank delta per task) achieves **82.5% closed-loop success across 92 official benchmark tasks** (`66/92 ≥ 80%`, `61/92 ≥ 90%`, **30 tasks at 100%**): **100.0%** on Gymnasium-Robotics, **100.0%** on robosuite (`Lift-UR5e` & `Door-Kinova3`), **96.0%** on Meta-World (`40/41 ≥ 80%`), **77.7%** on dm_control, **74.0%** on Isaac Lab (`100%` AutoMate Assembly, Open-Drawer-Franka & Open-Drawer-OpenArm, `96.9%` Forge NutThread, `95.3%` Factory NutThread), and **60.0%** on ManiSkill3 (`100%` PullCube, `99.2%` PickCubeWidowX, `98.4%` PickCube/PushCube, `93.8%` TwoRobotPickCube), while maintaining encoder effective rank at **`erank(H) = 150–163`** across DAgger rounds.
 
 ## Highlights
 
@@ -35,12 +35,12 @@ All metrics report **closed-loop `success_once`** across **92 official public be
 | Simulator | Tasks | State Teacher | Baseline CNN | Solved-JEPA BC | **Solved-JEPA DAgger** | Gain vs Baseline | ≥ 90% | ≥ 80% | 100% |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Gymnasium-Robotics** | 1 | 100.0% | 98.4% | 100.0% | **100.0%** | +1.6pp | 1 | 1 | 1 |
-| **Meta-World** | 41 | 97.2% | 68.9% | 92.5% | **94.0%** | +25.1pp | 33 | 39 | 19 |
-| **robosuite** | 2 | 100.0% | 50.0% | 62.5% | **87.5%** | +37.5pp | 1 | 1 | 1 |
-| **dm_control** | 14 | 97.1% | 8.3% | 48.4% | **65.8%** | +57.6pp | 6 | 8 | 5 |
-| **Isaac Lab** | 16 | 95.5% | 22.4% | 48.6% | **60.7%** | +38.4pp | 3 | 7 | 2 |
-| **ManiSkill3** | 18 | 97.8% | 18.9% | 36.0% | **47.0%** | +28.1pp | 5 | 5 | 0 |
-| **Official 6-Simulator Total** | **92** | **97.1%** | **42.0%** | **66.5%** | **74.7%** | **+32.7pp** | **49 (53%)** | **61 (66%)** | **28** |
+| **Meta-World** | 41 | 97.2% | 68.9% | 92.5% | **96.0%** | +27.1pp | 36 | 40 | 18 |
+| **robosuite** | 2 | 100.0% | 50.0% | 62.5% | **100.0%** | +50.0pp | 2 | 2 | 2 |
+| **dm_control** | 14 | 97.1% | 8.3% | 48.4% | **77.7%** | +69.4pp | 8 | 8 | 5 |
+| **Isaac Lab** | 16 | 95.5% | 22.4% | 48.6% | **74.0%** | +51.7pp | 7 | 7 | 3 |
+| **ManiSkill3** | 18 | 97.8% | 18.9% | 36.0% | **60.0%** | +41.1pp | 7 | 8 | 1 |
+| **Official 6-Simulator Total** | **92** | **97.1%** | **42.0%** | **66.5%** | **82.5%** | **+40.5pp** | **61 (66%)** | **66 (72%)** | **30** |
 
 > Explore all 92 official tasks interactively on the [Project Page](https://primorlee.github.io/solved-jepa-robotics/#benchmarks) or view complete per-environment tables in [`results/benchmarks.md`](results/benchmarks.md).
 
@@ -48,15 +48,14 @@ All metrics report **closed-loop `success_once`** across **92 official public be
 
 | Simulator | Official Environment | Solved-JEPA BC | **Solved-JEPA DAgger** | Gain |
 |---|---|---:|---:|---:|
-| Isaac Lab | `Isaac-AutoMate-Assembly-Direct-v0` | 98.4% | **100.0%** | +1.6pp |
-| Isaac Lab | `Isaac-Open-Drawer-OpenArm-v0` | 84.4% | **100.0%** | +15.6pp |
-| Isaac Lab | `Isaac-Forge-NutThread-Direct-v0` | 60.9% | **95.3%** | +34.4pp |
-| Isaac Lab | `Isaac-Forge-GearMesh-Direct-v0` | 65.6% | **89.1%** | +23.4pp |
-| Isaac Lab | `Isaac-Franka-Cabinet-Direct-v0` | 65.6% | **89.1%** | +23.4pp |
-| robosuite | `Lift (UR5e)` | 25.0% | **100.0%** | +75.0pp |
-| ManiSkill3 | `PullCube-v1` / `PushCube-v1` / `PickCubeWidowXAI-v1` | 99.2 / 96.9 / 93.8% | **99.2 / 98.4 / 97.7%** | +1.8pp avg |
-| Meta-World | 41-task suite (`39/41 ≥ 80%`, `19` tasks at `100%`) | 92.5% | **94.0%** | +1.5pp |
-| dm_control | `cartpole:swingup` / `cheetah:run` / `ball_in_cup:catch` | 0.0 / 93.8 / 37.5% | **100.0 / 100.0 / 96.9%** | +55.2pp avg |
+| Isaac Lab | `Isaac-AutoMate-Assembly-Direct-v0` / `Open-Drawer (OpenArm & Franka)` | 85.9% avg | **100.0% (all 3)** | +14.1pp |
+| Isaac Lab | `Isaac-Forge-NutThread` / `Factory-NutThread` | 60.9 / 10.9% | **96.9 / 95.3%** | +60.2pp avg |
+| Isaac Lab | `Isaac-Forge-GearMesh` / `Reach-OpenArm-Bi` | 65.6 / 85.9% | **90.6 / 90.6%** | +14.9pp avg |
+| robosuite | `Lift (UR5e)` / `Door (Kinova3)` | 25.0 / 100.0% | **100.0 / 100.0%** | +37.5pp avg |
+| ManiSkill3 | `PullCube` / `PickCubeWidowX` / `PickCube` / `PushCube` | 99.2 / 93.8 / 68.8 / 96.9% | **100.0 / 99.2 / 98.4 / 98.4%** | +9.3pp avg |
+| ManiSkill3 | `TwoRobotPickCube-v1` / `TwoRobotStackCube-v1` (14-DOF Dual Panda) | 18.8 / 60.2% | **93.8 / 89.1%** | +52.0pp avg |
+| Meta-World | 41-task suite (`40/41 ≥ 80%`, `36/41 ≥ 90%`, `18` at `100%`) | 92.5% | **96.0%** | +3.5pp |
+| dm_control | `cartpole:swingup` / `cheetah:run` / `ball_in_cup` / `dog:walk` | 0.0 / 93.8 / 37.5 / 9.4% | **100.0 / 100.0 / 96.9 / 71.9%** | +57.0pp avg |
 
 ## Architecture
 

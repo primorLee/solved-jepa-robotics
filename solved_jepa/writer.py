@@ -1,9 +1,7 @@
-"""The writable format: the layout of a task's numbers (the low-rank task delta) in a shared-base LowRankMLP (kmn/lowrank.py, share_b=True),
-and a forward pass with a different delta per batch row.
+"""Vectorized low-rank task delta layout and batched multi-task forward pass.
 
-A task's policy is the shared base plus its delta: per layer l the up-projection A_l [out, rank] (the down-projections B_l are shared by all
-tasks) and, optionally, a bias delta b_l [out]. DeltaLayout flattens these numbers into one vector (the object a writer model produces) and back.
-(The writer model itself is not part of this release.)
+Packs/unpacks per-task low-rank factors `(A_l, b_l)` for a shared-base `LowRankMLP(share_b=True)`
+and evaluates a batch containing a distinct task delta per group efficiently via `einsum`.
 """
 
 import math

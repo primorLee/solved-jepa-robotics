@@ -1,4 +1,4 @@
-"""End-to-end 4-GPU DDP trainer for UnifiedCNNPolicy (No-DINO, ~4.6M total params across all 177 tasks):
+"""End-to-end multi-GPU DDP trainer for the 1-frame UnifiedCNNPolicy baseline:
   - Shared 3-slot 4-layer ConvEncoder + SpatialSoftmax keypoints (0.78M params)
   - Shared 3-layer 512-wide MLP base + shared down-projections B (0.65M params)
   - Per-task low-rank delta (A_l, b_l): ~18K params/task (rank=16) or ~9.5K (rank=8)

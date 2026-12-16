@@ -1,9 +1,8 @@
-"""Shared base MLP + per-task low-rank deltas over frozen camera-encoder features (the writable format).
+"""Shared-base MLP with compact per-task low-rank weight deltas.
 
-A task's policy is theta_base + delta_task: the base is trained once on all tasks, a task adds rank-r factors A_l B_l to each
-weight matrix (and a bias delta). The delta is the small object a model is meant to write; because every task shares the
-frozen encoder and the base, the deltas live in one coordinate system. Input = [encoder features; joint state and task
-input, zero padded to a common length], normalised with statistics shared by all tasks. Pure torch.
+Each task policy is parameterized as `theta_base + A_l B_l` (plus optional bias delta `b_l`)
+over shared visual and proprioceptive inputs. With `share_b=True`, down-projections `B_l`
+are shared across all tasks so each task requires only a compact low-rank coordinate delta.
 """
 
 import math

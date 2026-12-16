@@ -62,11 +62,11 @@ def _parse_tag_list(items):
 
 
 def _cleanup_stale_shm():
-    """Remove any leftover /dev/shm/armd_raw_<pid>.bin files belonging to dead PIDs."""
-    for path in glob.glob("/dev/shm/armd_raw_*.bin"):
+    """Remove any leftover /dev/shm/sjepa_raw_<pid>.bin files belonging to dead PIDs."""
+    for path in glob.glob("/dev/shm/sjepa_raw_*.bin"):
         try:
             base = os.path.basename(path)
-            pid_str = base.replace("armd_raw_", "").replace(".bin", "")
+            pid_str = base.replace("sjepa_raw_", "").replace(".bin", "")
             pid = int(pid_str)
             try:
                 os.kill(pid, 0)
@@ -155,7 +155,7 @@ def build_shared_raw_cache(tasks_list, max_cams, img, max_gb, rank, is_ddp):
 
         if work:
             t0 = time.time()
-            shm_path = f"/dev/shm/armd_raw_{os.getpid()}.bin"
+            shm_path = f"/dev/shm/sjepa_raw_{os.getpid()}.bin"
             fd = os.open(shm_path, os.O_CREAT | os.O_RDWR | os.O_TRUNC, 0o600)
             try:
                 os.ftruncate(fd, cursor)
@@ -907,7 +907,7 @@ def main():
     p.add_argument("--pooled", type=int, default=96)
     p.add_argument("--no-bias-delta", action="store_true")
     p.add_argument("--no-film", action="store_true", help="Disable per-task visual FiLM on conv encoder outputs")
-    p.add_argument("--no-per-task-norm", action="store_true", help="Fallback to v1 global proprio & raw unnormalized actions")
+    p.add_argument("--no-per-task-norm", action="store_true", help="Fallback to global proprio normalization and raw unnormalized actions")
     p.add_argument("--drq-pad", type=int, default=1, help="DrQ random_shift pad in pixels (0 disables; auto-disabled in cooldown)")
     p.add_argument("--expert-sample-ratio", type=float, default=0.5,
                    help="Fraction of each task's batch sampled from clean drv==0 expert frames during DAgger (0=uniform)")

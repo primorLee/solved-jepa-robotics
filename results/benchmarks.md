@@ -1,10 +1,10 @@
-# solved-jepa-robotics — Closed-Loop Official Benchmark Results (v2 DAgger R1)
+# solved-jepa-robotics — Closed-Loop Official Benchmark Results
 
-All numbers report closed-loop `success_once` (%) across **92 official public benchmark environments in 6 physics simulators** from **one unified 7.87M-parameter No-DINO 2-frame CNN** (`128×128` RGB, zero pretrained vision backbone, zero privileged object state).
+All metrics report closed-loop `success_once` (%) across **92 official public benchmark environments in 6 physics simulators** from **one unified 7.87M-parameter No-DINO 2-frame CNN** (`128×128` RGB, zero pretrained vision backbone, zero privileged object state).
 
 ## Summary Across 6 Official Simulators
 
-| Simulator | Tasks | State Expert | v1 R0 | v2 R0 (BC) | **v2 DAgger R1** | Gain (v1→v2 R1) | ≥ 90% | ≥ 80% | 100% |
+| Simulator | Tasks | State Teacher | Baseline CNN | Solved-JEPA BC | **Solved-JEPA DAgger** | Gain vs Baseline | ≥ 90% | ≥ 80% | 100% |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Gymnasium-Robotics** | 1 | 100.0% | 98.4% | 100.0% | **100.0%** | +1.6pp | 1 | 1 | 1 |
 | **Meta-World** | 41 | 97.2% | 68.9% | 92.5% | **94.0%** | +25.1pp | 33 | 39 | 19 |
@@ -16,13 +16,13 @@ All numbers report closed-loop `success_once` (%) across **92 official public be
 
 ## Gymnasium-Robotics (1 task · Mean 100.0%)
 
-| # | Environment | State Expert | v1 R0 | v2 R0 (BC) | **v2 DAgger R1** | Δ (R0→R1) |
+| # | Environment | State Teacher | Baseline CNN | Solved-JEPA BC | **Solved-JEPA DAgger** | Δ (BC→DAgger) |
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | `FetchReachDense-v4` | 100.0% | 98.4% | 100.0% | **100.0%** | +0.0pp |
 
 ## Meta-World (41 tasks · Mean 94.0%)
 
-| # | Environment | State Expert | v1 R0 | v2 R0 (BC) | **v2 DAgger R1** | Δ (R0→R1) |
+| # | Environment | State Teacher | Baseline CNN | Solved-JEPA BC | **Solved-JEPA DAgger** | Δ (BC→DAgger) |
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | `button-press-topdown-v3` | 100.0% | 100.0% | 100.0% | **100.0%** | +0.0pp |
 | 2 | `button-press-v3` | 100.0% | 100.0% | 100.0% | **100.0%** | +0.0pp |
@@ -68,14 +68,14 @@ All numbers report closed-loop `success_once` (%) across **92 official public be
 
 ## robosuite (2 tasks · Mean 87.5%)
 
-| # | Environment | State Expert | v1 R0 | v2 R0 (BC) | **v2 DAgger R1** | Δ (R0→R1) |
+| # | Environment | State Teacher | Baseline CNN | Solved-JEPA BC | **Solved-JEPA DAgger** | Δ (BC→DAgger) |
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | `Lift (UR5e)` | 100.0% | 25.0% | 25.0% | **100.0%** | +75.0pp |
 | 2 | `Door (Kinova3)` | 100.0% | 75.0% | 100.0% | **75.0%** | -25.0pp |
 
 ## dm_control (14 tasks · Mean 65.8%)
 
-| # | Environment | State Expert | v1 R0 | v2 R0 (BC) | **v2 DAgger R1** | Δ (R0→R1) |
+| # | Environment | State Teacher | Baseline CNN | Solved-JEPA BC | **Solved-JEPA DAgger** | Δ (BC→DAgger) |
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | `cartpole:balance` | 100.0% | 0.0% | 100.0% | **100.0%** | +0.0pp |
 | 2 | `cartpole:balance_sparse` | 100.0% | 0.0% | 100.0% | **100.0%** | +0.0pp |
@@ -92,9 +92,9 @@ All numbers report closed-loop `success_once` (%) across **92 official public be
 | 13 | `dog:stand` | 96.9% | 0.0% | 3.1% | **3.1%** | +0.0pp |
 | 14 | `reacher:hard` | 96.9% | 0.0% | 3.1% | **3.1%** | +0.0pp |
 
-## Isaac Lab (16 tasks · Mean 60.8%)
+## Isaac Lab (16 tasks · Mean 60.7%)
 
-| # | Environment | State Expert | v1 R0 | v2 R0 (BC) | **v2 DAgger R1** | Δ (R0→R1) |
+| # | Environment | State Teacher | Baseline CNN | Solved-JEPA BC | **Solved-JEPA DAgger** | Δ (BC→DAgger) |
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | `Isaac-AutoMate-Assembly-Direct-v0` | 100.0% | 100.0% | 98.4% | **100.0%** | +1.6pp |
 | 2 | `Isaac-Open-Drawer-OpenArm-v0` | 100.0% | 3.1% | 84.4% | **100.0%** | +15.6pp |
@@ -115,7 +115,7 @@ All numbers report closed-loop `success_once` (%) across **92 official public be
 
 ## ManiSkill3 (18 tasks · Mean 47.0%)
 
-| # | Environment | State Expert | v1 R0 | v2 R0 (BC) | **v2 DAgger R1** | Δ (R0→R1) |
+| # | Environment | State Teacher | Baseline CNN | Solved-JEPA BC | **Solved-JEPA DAgger** | Δ (BC→DAgger) |
 |---:|---|---:|---:|---:|---:|---:|
 | 1 | `PullCube-v1 (Panda)` | 100.0% | 93.8% | 99.2% | **99.2%** | +0.0pp |
 | 2 | `PushCube-v1 (Panda)` | 99.2% | 93.0% | 96.9% | **98.4%** | +1.6pp |

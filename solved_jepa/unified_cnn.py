@@ -1,9 +1,9 @@
-"""Unified No-DINO Visual Expert Policy (~4.6M total params across all 177 tasks):
-  - Shared 3-slot lightweight CNN encoder (4-layer Conv + GroupNorm + SpatialSoftmax keypoints + pooled feat)
+"""Unified 1-frame No-DINO visual policy baseline:
+  - Shared 3-slot lightweight CNN encoder (4-layer Conv + GroupNorm + SpatialSoftmax + pooled head)
   - Shared 3-layer 512-wide MLP base + shared low-rank down-projections B
-  - Per-task low-rank delta (A_l, b_l): ~18K params/task (same writable format as kmn/lowrank.py)
+  - Compact per-task low-rank deltas (A_l, b_l)
 
-Also provides fast contiguous JPEG-95 buffer packing/unpacking for storing 128x128 RGB frames compactly.
+Also provides contiguous JPEG-95 buffer packing/unpacking for compact 128x128 RGB trajectory storage.
 """
 
 import torch

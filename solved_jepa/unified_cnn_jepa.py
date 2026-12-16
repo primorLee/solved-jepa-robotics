@@ -357,7 +357,7 @@ class UnifiedCNNJepaPolicy(nn.Module):
     """Shared 3-camera multi-frame ConvEncoder + SpatialSoftmax + optional per-task visual FiLM
     + shared LowRankMLP base + per-task low-rank deltas.
 
-    v2 upgrades (100% backward-compatible with v1 checkpoints):
+    Per-task normalization & visual modulation:
       - Optional per-task visual FiLM (gamma, beta over 128 conv channels per cam = 768 floats/task)
       - Per-task proprio standardization (p_mean, p_std, p_valid) with [-10, 10] clamping
       - Per-task per-dim action normalization (a_mean, a_std, a_lo, a_hi) so micro-action tasks
@@ -876,7 +876,7 @@ class ACJepaAux(nn.Module):
             z_t = self.proj(h_flat).float()  # [B, proj_dim]; gradients flow into proj AND online_encs!
         with torch.no_grad():
             if curr_imgs_chw is not None:
-                # Batch fut + curr into ONE 2*B target_encode + target_proj call (~2x faster on 4090!)
+                # Batch fut + curr into ONE 2*B target_encode + target_proj call (~2x faster on GPU)
                 curr_flat = curr_imgs_chw.reshape(B, self.max_cams, *curr_imgs_chw.shape[-3:])
                 both_imgs = torch.cat([fut_flat, curr_flat], dim=0)
                 both_cm = torch.cat([cm_flat, cm_flat], dim=0)
@@ -1106,7 +1106,7 @@ def build_episode_index(ep, keep_every=1, jepa_horizon=2):
 
 
 def load_unified_cnn_jepa(path, dev):
-    """Load any UnifiedCNNJepaPolicy (v1 or v2, history=1 or 2) OR baseline UnifiedCNNPolicy checkpoint.
+    """Load any UnifiedCNNJepaPolicy (1-frame or 2-frame) or baseline UnifiedCNNPolicy checkpoint.
     Strictly ignores any optional training-only `jepa_aux` entries so deployment stays compact.
     """
     ck = torch.load(path, map_location=dev, weights_only=False)

@@ -377,8 +377,8 @@ class MultiTaskJpegStream(IterableDataset):
                 elif stratified:
                     perm = list(range(n_tasks))
                     perm_rng.shuffle(perm)
-                    if need > n_tasks:
-                        perm = perm + perm[:need - n_tasks]
+                    while len(perm) < need:
+                        perm = perm + perm[:need - len(perm)]
                     tids = perm[self.rank * G:(self.rank + 1) * G]
                 else:
                     tids = rng.sample(range(n_tasks), G)

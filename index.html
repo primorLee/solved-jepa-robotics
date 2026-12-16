@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>solved-jepa-robotics: One 7.87M End-to-End CNN Across 6 Physics Simulators</title>
-<meta name="description" content="solved-jepa-robotics: One 7.87M scratch-trained 2-frame CNN with training-only Solved-JEPA (Delta-z AC-JEPA + SIGReg + SADL) achieves 74.7% closed-loop success across 92 official robotics benchmark tasks in 6 physics simulators with zero inference overhead.">
+<meta name="description" content="solved-jepa-robotics: One 7.87M scratch-trained 2-frame CNN with training-only Solved-JEPA (Delta-z AC-JEPA + SIGReg + SADL) achieves 82.5% closed-loop success across 92 official robotics benchmark tasks in 6 physics simulators with zero inference overhead.">
 <meta property="og:title" content="solved-jepa-robotics: One 7.87M End-to-End CNN Across 6 Physics Simulators">
-<meta property="og:description" content="94.0% Meta-World, 87.5% robosuite, 65.8% dm_control, 60.7% Isaac Lab, 74.7% Official 6-Sim (92 tasks) from one 31.1 MB scratch-trained 2-frame visual CNN.">
+<meta property="og:description" content="100% robosuite & Gym, 96.0% Meta-World, 77.7% dm_control, 74.0% Isaac Lab, 60.0% ManiSkill3, 82.5% Official 6-Sim (92 tasks) from one 31.1 MB scratch-trained 2-frame visual CNN.">
 <meta property="og:image" content="static/images/teaser.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,16 +107,16 @@
   <section class="teaser">
     <figure>
       <img src="static/images/teaser.jpg" alt="solved-jepa-robotics: real robotic-arm rollouts across 6 simulators, architecture overview, and quantitative progression">
-      <figcaption><b>One 7.87M scratch-trained 2-frame CNN controls robotic arms across 6 heterogeneous physics simulators from raw 128&times;128 RGB.</b> <i>Left &amp; Right:</i> real closed-loop robotic-arm rollouts (<code>t=0 &rarr; t=T</code>) executed by our single 31.1 MB policy across Franka, OpenArm, Sawyer, Panda, WidowX, UR5e, and Fetch. <i>Center Top:</i> shared 0.78M 4-layer CNN + per-task FiLM + low-rank MLP (35.8K params/task), trained with training-only Tangent-Bundle &Delta;z AC-JEPA, SIGReg, and SADL heads (0.64M params, strictly discarded at export). <i>Center Bottom:</i> closed-loop progression (<code>42.0% &rarr; 66.5% &rarr; 74.7%</code> across 92 official tasks) and encoder effective rank <code>erank(H) = 149&ndash;163</code> without DAgger collapse.</figcaption>
+      <figcaption><b>One 7.87M scratch-trained 2-frame CNN controls robotic arms across 6 heterogeneous physics simulators from raw 128&times;128 RGB.</b> <i>Left &amp; Right:</i> real closed-loop robotic-arm rollouts (<code>t=0 &rarr; t=T</code>) executed by our single 31.1 MB policy across Franka, OpenArm, Sawyer, Panda, WidowX, UR5e, and Fetch. <i>Center Top:</i> shared 0.78M 4-layer CNN + per-task FiLM + low-rank MLP (35.8K params/task), trained with training-only Tangent-Bundle &Delta;z AC-JEPA, SIGReg, and SADL heads (0.64M params, strictly discarded at export). <i>Center Bottom:</i> closed-loop progression (<code>42.0% &rarr; 66.5% &rarr; 82.5%</code> across 92 official tasks) and encoder effective rank <code>erank(H) = 150&ndash;163</code> without DAgger collapse.</figcaption>
     </figure>
   </section>
 
   <section>
     <div class="stats">
-      <div class="stat"><div class="num">74.7%</div><div class="lab">closed-loop success on 92 official tasks across 6 simulators (61/92 &ge; 80%)</div></div>
-      <div class="stat"><div class="num">94.0%</div><div class="lab">Meta-World 41-task suite (39/41 &ge; 80%, 19 tasks at 100%)</div></div>
+      <div class="stat"><div class="num">82.5%</div><div class="lab">closed-loop success on 92 official tasks across 6 simulators (66/92 &ge; 80%)</div></div>
+      <div class="stat"><div class="num">96.0%</div><div class="lab">Meta-World 41-task suite (40/41 &ge; 80%, 36/41 &ge; 90%, 18 at 100%)</div></div>
       <div class="stat"><div class="num">7.87M</div><div class="lab">total deploy params (31.1 MB) &middot; 0.78M shared 2-frame CNN &middot; 0 aux overhead</div></div>
-      <div class="stat"><div class="num">149&ndash;163</div><div class="lab">per-camera encoder <code>erank(H)</code> across DAgger rounds (zero collapse)</div></div>
+      <div class="stat"><div class="num">150&ndash;163</div><div class="lab">per-camera encoder <code>erank(H)</code> across DAgger rounds (zero collapse)</div></div>
     </div>
   </section>
 
@@ -124,7 +124,7 @@
     <h2>Overview</h2>
     <div class="abstract">
       <p><b>solved-jepa-robotics</b> trains a single <b>7.87M-parameter (31.1 MB) 2-frame CNN</b> end-to-end from scratch for closed-loop multi-simulator robotic control directly from raw <code>128&times;128</code> RGB pixels. One shared 0.78M 3-slot 4-layer CNN with per-task FiLM, a shared 0.75M 512-wide MLP base, and 35.8K low-rank parameters per task unify manipulation and control across 6 heterogeneous physics engines.</p>
-      <p>During training only, Tangent-Bundle &Delta;z Action-Conditioned JEPA, SIGReg isotropic demand shaping, and SADL supply&ndash;demand rank guarding (0.64M auxiliary parameters, discarded at export for zero inference overhead) prevent representation collapse across tasks and DAgger rounds. Paired with per-task unit-variance normalization, shock-free auxiliary warm-starting, curated 50/50 DAgger sampling, and DrQ-off sub-pixel cooldown, our single 31.1 MB checkpoint reaches <b>74.7% closed-loop success across 92 official benchmark tasks</b> (<code>+32.7pp</code> over baseline CNN), achieving <b>100%</b> on Isaac Lab AutoMate Assembly and Open-Drawer-OpenArm, <b>95.3%</b> on Forge NutThread, <b>94.0%</b> across 41 Meta-World tasks, <b>100%</b> on robosuite Lift-UR5e, and <b>99.2% / 98.4% / 97.7%</b> on ManiSkill3 PullCube / PushCube / PickCubeWidowX.</p>
+      <p>During training only, Tangent-Bundle &Delta;z Action-Conditioned JEPA, SIGReg isotropic demand shaping, and SADL supply&ndash;demand rank guarding (0.64M auxiliary parameters, discarded at export for zero inference overhead) prevent representation collapse across tasks and DAgger rounds. Paired with per-task unit-variance normalization, shock-free auxiliary warm-starting, simulator-balanced deck sampling, scaled Huber gradient capping, and DrQ-off sub-pixel cooldown, our single 31.1 MB checkpoint reaches <b>82.5% closed-loop success across 92 official benchmark tasks</b> (<code>+40.5pp</code> over baseline CNN; <code>61/92 &ge; 90%</code>, <code>30</code> tasks at <code>100%</code>), achieving <b>100%</b> on robosuite and Gymnasium-Robotics, <b>96.0%</b> across 41 Meta-World tasks, <b>77.7%</b> on dm_control, <b>74.0%</b> on Isaac Lab (<b>100%</b> AutoMate Assembly &amp; Open-Drawer, <b>96.9%</b> Forge NutThread, <b>95.3%</b> Factory NutThread), and <b>60.0%</b> on ManiSkill3 (<b>100%</b> PullCube, <b>99.2%</b> PickCubeWidowX, <b>98.4%</b> PickCube/PushCube, <b>93.8%</b> TwoRobotPickCube).</p>
     </div>
   </section>
 
@@ -133,7 +133,7 @@
     <p class="note" style="text-align:center; max-width:860px; margin:0 auto 18px;">Closed-loop progression across all 6 physics simulators. Every bar and table row is executed by the exact same <b>7.87M unified visual CNN checkpoint</b>.</p>
 
     <figure style="margin-bottom: 26px;">
-      <img src="static/images/benchmark_overview.svg?v=3" alt="At-a-glance Closed-Loop Success Rate Bar Chart Across 6 Physics Simulators">
+      <img src="static/images/benchmark_overview.svg?v=4" alt="At-a-glance Closed-Loop Success Rate Bar Chart Across 6 Physics Simulators">
     </figure>
 
     <h3>Table 1. Multi-Simulator Summary (Baseline CNN &rarr; Solved-JEPA BC &rarr; Solved-JEPA DAgger)</h3>
@@ -155,12 +155,12 @@
         </thead>
         <tbody>
           <tr><td><b>Gymnasium-Robotics</b></td><td>1</td><td>100.0%</td><td>98.4%</td><td>100.0%</td><td><b>100.0%</b></td><td class="gain-pos">+1.6pp</td><td>1</td><td>1</td><td>1</td></tr>
-          <tr><td><b>Meta-World</b></td><td>41</td><td>97.2%</td><td>68.9%</td><td>92.5%</td><td><b>94.0%</b></td><td class="gain-pos">+25.1pp</td><td>33</td><td>39</td><td>19</td></tr>
-          <tr><td><b>robosuite</b></td><td>2</td><td>100.0%</td><td>50.0%</td><td>62.5%</td><td><b>87.5%</b></td><td class="gain-pos">+37.5pp</td><td>1</td><td>1</td><td>1</td></tr>
-          <tr><td><b>dm_control</b></td><td>14</td><td>97.1%</td><td>8.3%</td><td>48.4%</td><td><b>65.8%</b></td><td class="gain-pos">+57.6pp</td><td>6</td><td>8</td><td>5</td></tr>
-          <tr><td><b>Isaac Lab</b></td><td>16</td><td>95.5%</td><td>22.4%</td><td>48.6%</td><td><b>60.7%</b></td><td class="gain-pos">+38.4pp</td><td>3</td><td>7</td><td>2</td></tr>
-          <tr><td><b>ManiSkill3</b></td><td>18</td><td>97.8%</td><td>18.9%</td><td>36.0%</td><td><b>47.0%</b></td><td class="gain-pos">+28.1pp</td><td>5</td><td>5</td><td>0</td></tr>
-          <tr class="ours sep"><td>Official 6-Simulator Total</td><td>92</td><td>97.1%</td><td>42.0%</td><td>66.5%</td><td>74.7%</td><td class="gain-pos">+32.7pp</td><td>49 (53%)</td><td>61 (66%)</td><td>28</td></tr>
+          <tr><td><b>Meta-World</b></td><td>41</td><td>97.2%</td><td>68.9%</td><td>92.5%</td><td><b>96.0%</b></td><td class="gain-pos">+27.1pp</td><td>36</td><td>40</td><td>18</td></tr>
+          <tr><td><b>robosuite</b></td><td>2</td><td>100.0%</td><td>50.0%</td><td>62.5%</td><td><b>100.0%</b></td><td class="gain-pos">+50.0pp</td><td>2</td><td>2</td><td>2</td></tr>
+          <tr><td><b>dm_control</b></td><td>14</td><td>97.1%</td><td>8.3%</td><td>48.4%</td><td><b>77.7%</b></td><td class="gain-pos">+69.4pp</td><td>8</td><td>8</td><td>5</td></tr>
+          <tr><td><b>Isaac Lab</b></td><td>16</td><td>95.5%</td><td>22.4%</td><td>48.6%</td><td><b>74.0%</b></td><td class="gain-pos">+51.7pp</td><td>7</td><td>7</td><td>3</td></tr>
+          <tr><td><b>ManiSkill3</b></td><td>18</td><td>97.8%</td><td>18.9%</td><td>36.0%</td><td><b>60.0%</b></td><td class="gain-pos">+41.1pp</td><td>7</td><td>8</td><td>1</td></tr>
+          <tr class="ours sep"><td>Official 6-Simulator Total</td><td>92</td><td>97.1%</td><td>42.0%</td><td>66.5%</td><td>82.5%</td><td class="gain-pos">+40.5pp</td><td>61 (66%)</td><td>66 (72%)</td><td>30</td></tr>
         </tbody>
       </table>
     </div>
@@ -268,7 +268,7 @@ function renderTable() {
   }).join("");
 }
 
-fetch("static/data/eval_official.json")
+fetch("static/data/eval_official.json?v=4")
   .then(r => r.json())
   .then(data => { ALL_ROWS = data; renderTable(); })
   .catch(() => { document.getElementById("env-tbody").innerHTML = '<tr><td colspan="8" style="text-align:center;color:#dc2626;padding:20px;">Failed to load benchmark data.</td></tr>'; });

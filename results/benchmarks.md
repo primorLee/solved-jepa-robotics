@@ -1,6 +1,6 @@
 # solved-jepa-robotics — Closed-Loop Official Benchmark Results
 
-All metrics report closed-loop `success_once` (%) across **92 official public benchmark environments in 6 physics simulators** from **one unified 7.87M-parameter No-DINO 2-frame CNN** (`128×128` RGB, zero pretrained vision backbone, zero privileged object state).
+All metrics report closed-loop `success_once` (%) across **92 official public benchmark environments in 6 physics simulators** from **one unified 7.87M-parameter scratch-trained 2-frame CNN** (`128×128` RGB pixels).
 
 ## Summary Across 6 Official Simulators
 

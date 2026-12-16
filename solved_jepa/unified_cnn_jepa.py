@@ -1,5 +1,5 @@
 """Upgraded 2-Frame + Action-Conditioned JEPA (Static & Tangent-Bundle Delta-z) + SIGReg + SADL
-Unified No-DINO Visual Expert Policy:
+Unified 2-Frame End-to-End Visual Policy:
   - Shared 3-slot ConvEncoderMultiFrame (4-layer Conv + GroupNorm + ReLU + SpatialSoftmax + pooled head),
     accepting in_ch = 3 (history=1) or in_ch = 6 (history=2: stacked [prev_rgb, curr_rgb], +2,592 params total)
   - Shared 3-layer 512-wide LowRankMLP base + shared down-projections B + per-task low-rank deltas (~18K/task)

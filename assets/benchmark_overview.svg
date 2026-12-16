@@ -13,7 +13,7 @@
   <rect x="2" y="2" width="1116" height="488" rx="16" fill="#ffffff" stroke="#dce8e6" stroke-width="2"/>
 
   <!-- Header -->
-  <text x="32" y="42" font-size="22" font-weight="800" fill="#1B2E52">solved-jepa-robotics — Closed-Loop Success Across 6 Simulators (7.87M No-DINO CNN)</text>
+  <text x="32" y="42" font-size="22" font-weight="800" fill="#1B2E52">solved-jepa-robotics — Closed-Loop Success Across 6 Simulators (7.87M Visual CNN)</text>
   <text x="32" y="65" font-size="13" fill="#5f6b7a">92 official benchmark tasks · Baseline CNN → Solved-JEPA BC → Solved-JEPA DAgger (dashed line = State Teacher)</text>
 
   <!-- Legend -->

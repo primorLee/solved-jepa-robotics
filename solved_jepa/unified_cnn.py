@@ -1,4 +1,4 @@
-"""Unified 1-frame No-DINO visual policy baseline:
+"""Unified 1-frame end-to-end visual policy baseline:
   - Shared 3-slot lightweight CNN encoder (4-layer Conv + GroupNorm + SpatialSoftmax + pooled head)
   - Shared 3-layer 512-wide MLP base + shared low-rank down-projections B
   - Compact per-task low-rank deltas (A_l, b_l)

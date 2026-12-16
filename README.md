@@ -2,7 +2,7 @@
   <img src="assets/logo.png" height="86" alt="solved-jepa-robotics">
 </p>
 
-<h2 align="center">solved-jepa-robotics: One 7.87M No-DINO CNN Across 6 Physics Simulators</h2>
+<h2 align="center">solved-jepa-robotics: One 7.87M End-to-End CNN Across 6 Physics Simulators</h2>
 
 <p align="center">
   <a href="https://primorlee.github.io/solved-jepa-robotics/"><b>Project Page</b></a> ·
@@ -12,16 +12,16 @@
 </p>
 
 <p align="center">
-  <img src="assets/teaser.jpg" width="100%" alt="solved-jepa-robotics: one 7.87M No-DINO CNN controlling robotic arms across 6 physics simulators">
+  <img src="assets/teaser.jpg" width="100%" alt="solved-jepa-robotics: one 7.87M scratch-trained 2-frame CNN controlling robotic arms across 6 physics simulators">
 </p>
 
-**One 7.87M scratch-trained 2-frame CNN (`31.1 MB`) controls robotic arms across 6 heterogeneous physics simulators from raw `128×128` RGB — with zero DINOv2, zero CLIP/VLM, and zero inference overhead.**
+**One 7.87M scratch-trained 2-frame CNN (`31.1 MB`) controls robotic arms across 6 heterogeneous physics simulators directly from raw `128×128` RGB — with zero inference overhead from Solved-JEPA representation training.**
 
 Built on **Solved-JEPA** representation primitives (**Tangent-Bundle $\Delta z$ AC-JEPA + SIGReg + SADL**) attached strictly during training and stripped at export, a single unified visual policy (`0.78M` shared 4-layer CNN + `0.75M` shared MLP base + `35.8K` low-rank delta per task) achieves **74.7% closed-loop success across 92 official benchmark tasks** (`61/92 ≥ 80%`, `49/92 ≥ 90%`, **28 tasks at 100%**): **100.0%** on Gymnasium-Robotics, **94.0%** on Meta-World (41 tasks), **87.5%** on robosuite (`100.0%` Lift-UR5e), **65.8%** on dm_control, **60.7%** on Isaac Lab (`100.0%` AutoMate Assembly & Open-Drawer-OpenArm, `95.3%` Forge NutThread), and up to **99.2% / 98.4% / 97.7%** on ManiSkill3 (`PullCube` / `PushCube` / `PickCubeWidowX`), while holding visual encoder effective rank at **`erank(H) = 149–163`** across DAgger rounds.
 
 ## Highlights
 
-- **Single 31.1 MB Policy, Zero Pretrained Vision Backbone**: One `0.78M` 4-layer GroupNorm CNN with 2-frame `(t − stride, t)` stacking and per-task FiLM drives Franka, OpenArm, Sawyer, Panda, WidowX, UR5e, Kinova3, Fetch, and dm_control bodies from `128×128` RGB pixels.
+- **Single 31.1 MB End-to-End Visual Policy**: One `0.78M` 4-layer GroupNorm CNN trained from scratch with 2-frame `(t − stride, t)` stacking and per-task FiLM drives Franka, OpenArm, Sawyer, Panda, WidowX, UR5e, Kinova3, Fetch, and dm_control embodiments from `128×128` RGB pixels.
 - **Training-Only Solved-JEPA (`0` Inference Overhead)**: Tangent-Bundle $\Delta z$ AC-JEPA cancels static backgrounds by predicting latent action transitions, while SIGReg and SADL keep encoder rank high (`erank(H) = 149–163`). All `0.64M` auxiliary parameters are discarded at export.
 - **High-Throughput Multi-GPU Training**: Packed multi-task low-rank deltas, shared `/dev/shm` raw uint8 RGB caching, scaled Huber loss with per-task gradient capping, simulator-balanced deck sampling, and DrQ-off sub-pixel cooldown sustain `> 5,100 frames/s` on 4 GPUs.
 
@@ -31,7 +31,7 @@ Built on **Solved-JEPA** representation primitives (**Tangent-Bundle $\Delta z$ 
   <img src="assets/benchmark_overview.svg" width="100%" alt="solved-jepa-robotics 6-simulator closed-loop success bar chart">
 </p>
 
-All metrics report **closed-loop `success_once`** across **92 official public benchmark environments** executed by **one shared 7.87M No-DINO checkpoint** from raw `128×128` RGB pixels with zero privileged object state:
+All metrics report **closed-loop `success_once`** across **92 official public benchmark environments** executed by **one unified 7.87M visual CNN checkpoint** from raw `128×128` RGB pixels:
 
 | Simulator | Tasks | State Teacher | Baseline CNN | Solved-JEPA BC | **Solved-JEPA DAgger** | Gain vs Baseline | ≥ 90% | ≥ 80% | 100% |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -132,7 +132,7 @@ python scripts/ablate_cnn_jepa.py --data-dir runs/rgb_dataset --out-dir runs/abl
 
 ```bibtex
 @misc{li2026solvedjeparobotics,
-  title  = {solved-jepa-robotics: One 7.87M No-DINO CNN Across 6 Physics Simulators},
+  title  = {solved-jepa-robotics: One 7.87M End-to-End CNN Across 6 Physics Simulators},
   author = {Li, Wenzhen},
   year   = {2026},
   url    = {https://github.com/primorLee/solved-jepa-robotics}

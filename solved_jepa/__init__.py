@@ -1,4 +1,4 @@
-"""solved-jepa-robotics: compact 2-frame No-DINO CNN with training-only Solved-JEPA."""
+"""solved-jepa-robotics: compact scratch-trained 2-frame CNN with training-only Solved-JEPA."""
 
 from solved_jepa.lowrank import LowRankMLP
 from solved_jepa.unified_cnn import UnifiedCNNPolicy, decode_jpeg_frame, pack_jpeg_frames

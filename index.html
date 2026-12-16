@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>solved-jepa-robotics: One 7.87M No-DINO CNN Across 6 Physics Simulators</title>
-<meta name="description" content="solved-jepa-robotics: One 7.87M scratch-trained 2-frame CNN with training-only Solved-JEPA (Delta-z AC-JEPA + SIGReg + SADL) reaches 74.7% closed-loop success across 92 official robotics benchmark tasks in 6 physics simulators — zero DINOv2, zero VLM, zero inference overhead.">
-<meta property="og:title" content="solved-jepa-robotics: One 7.87M No-DINO CNN Across 6 Physics Simulators">
-<meta property="og:description" content="94.0% Meta-World, 87.5% robosuite, 65.8% dm_control, 60.7% Isaac Lab, 74.7% Official 6-Sim (92 tasks) from one 31.1 MB No-DINO visual CNN.">
+<title>solved-jepa-robotics: One 7.87M End-to-End CNN Across 6 Physics Simulators</title>
+<meta name="description" content="solved-jepa-robotics: One 7.87M scratch-trained 2-frame CNN with training-only Solved-JEPA (Delta-z AC-JEPA + SIGReg + SADL) achieves 74.7% closed-loop success across 92 official robotics benchmark tasks in 6 physics simulators with zero inference overhead.">
+<meta property="og:title" content="solved-jepa-robotics: One 7.87M End-to-End CNN Across 6 Physics Simulators">
+<meta property="og:description" content="94.0% Meta-World, 87.5% robosuite, 65.8% dm_control, 60.7% Isaac Lab, 74.7% Official 6-Sim (92 tasks) from one 31.1 MB scratch-trained 2-frame visual CNN.">
 <meta property="og:image" content="static/images/teaser.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,7 +93,7 @@
 <header>
   <div class="wrap">
     <img class="logo" src="static/images/logo.png" alt="solved-jepa-robotics logo">
-    <h1>One 7.87M No-DINO CNN Across 6 Physics Simulators</h1>
+    <h1>One 7.87M End-to-End CNN Across 6 Physics Simulators</h1>
     <div class="subtitle">Training-Only Tangent-Bundle &Delta;z AC-JEPA + SIGReg + SADL &middot; 31.1 MB Unified Visual Policy &middot; Zero Inference Overhead</div>
     <div class="buttons">
       <a class="btn" href="https://github.com/primorLee/solved-jepa-robotics"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
@@ -109,7 +109,7 @@
   <section class="teaser">
     <figure>
       <img src="static/images/teaser.jpg" alt="solved-jepa-robotics: real robotic-arm rollouts across 6 simulators, architecture overview, and quantitative progression">
-      <figcaption><b>One 7.87M scratch-trained 2-frame CNN controls robotic arms across 6 heterogeneous physics simulators from raw 128&times;128 RGB.</b> <i>Left &amp; Right:</i> real closed-loop robotic-arm rollouts (<code>t=0 &rarr; t=T</code>) executed by our single 31.1 MB policy across Franka, OpenArm, Sawyer, Panda, WidowX, UR5e, and Fetch. <i>Center Top:</i> shared 0.78M 4-layer CNN + per-task FiLM + low-rank MLP (35.8K params/task), trained with training-only Tangent-Bundle &Delta;z AC-JEPA, SIGReg, and SADL heads (0.64M params, strictly discarded at export). <i>Center Bottom:</i> closed-loop progression (<code>v1 42.0% &rarr; v2 R0 66.5% &rarr; v2 DAgger R1 74.7%</code> across 92 official tasks) and encoder effective rank <code>erank(H) = 149&ndash;163</code> without DAgger collapse.</figcaption>
+      <figcaption><b>One 7.87M scratch-trained 2-frame CNN controls robotic arms across 6 heterogeneous physics simulators from raw 128&times;128 RGB.</b> <i>Left &amp; Right:</i> real closed-loop robotic-arm rollouts (<code>t=0 &rarr; t=T</code>) executed by our single 31.1 MB policy across Franka, OpenArm, Sawyer, Panda, WidowX, UR5e, and Fetch. <i>Center Top:</i> shared 0.78M 4-layer CNN + per-task FiLM + low-rank MLP (35.8K params/task), trained with training-only Tangent-Bundle &Delta;z AC-JEPA, SIGReg, and SADL heads (0.64M params, strictly discarded at export). <i>Center Bottom:</i> closed-loop progression (<code>42.0% &rarr; 66.5% &rarr; 74.7%</code> across 92 official tasks) and encoder effective rank <code>erank(H) = 149&ndash;163</code> without DAgger collapse.</figcaption>
     </figure>
   </section>
 
@@ -117,7 +117,7 @@
     <div class="stats">
       <div class="stat"><div class="num">74.7%</div><div class="lab">closed-loop success on 92 official tasks across 6 simulators (61/92 &ge; 80%)</div></div>
       <div class="stat"><div class="num">94.0%</div><div class="lab">Meta-World 41-task suite (39/41 &ge; 80%, 19 tasks at 100%)</div></div>
-      <div class="stat"><div class="num">7.87M</div><div class="lab">total deploy params (31.1 MB) &middot; 0 DINOv2 / VLM &middot; 0.78M shared CNN</div></div>
+      <div class="stat"><div class="num">7.87M</div><div class="lab">total deploy params (31.1 MB) &middot; 0.78M shared 2-frame CNN &middot; 0 aux overhead</div></div>
       <div class="stat"><div class="num">149&ndash;163</div><div class="lab">per-camera encoder <code>erank(H)</code> across DAgger rounds (zero collapse)</div></div>
     </div>
   </section>
@@ -125,30 +125,30 @@
   <section class="narrow">
     <h2>Overview</h2>
     <div class="abstract">
-      <p>Modern generalist robot policies typically depend on 300M&ndash;7B pretrained vision-language models or frozen DINOv2 backbones. <b>solved-jepa-robotics</b> tests the opposite extreme: <b>how far can a single tiny CNN trained completely from scratch go in closed-loop multi-simulator robotic control</b> when paired with Solved-JEPA representation primitives? Distilling heterogeneous state-based RL policies across 6 simulators into a single <b>7.87M-parameter (31.1 MB) 2-frame Arm D visual policy</b> (0.78M shared 3-slot 4-layer CNN with per-task FiLM + 0.75M shared 512-wide MLP base + 35.8K low-rank parameters per task), we evaluate every environment in closed loop from raw <code>128&times;128</code> RGB pixels with zero privileged object state.</p>
-      <p>During training only, we attach Tangent-Bundle &Delta;z Action-Conditioned JEPA, SIGReg isotropic demand regularization, and SADL supply&ndash;demand rank guarding (0.64M auxiliary parameters, discarded at export for zero inference overhead). Combined with per-task unit-variance action/proprio normalization, shock-free auxiliary warm-starting, curated 50/50 DAgger sampling, and DrQ-off sub-pixel cooldown, our single compact checkpoint achieves <b>74.7% mean closed-loop success across 92 official benchmark tasks</b> (<code>+32.7pp</code> over v1), including <b>100%</b> on Isaac Lab AutoMate Assembly and Open-Drawer-OpenArm, <b>95.3%</b> on Forge NutThread, <b>94.0%</b> across 41 Meta-World tasks, <b>100%</b> on robosuite Lift-UR5e, and <b>99.2% / 98.4% / 97.7%</b> on ManiSkill3 PullCube / PushCube / PickCubeWidowX.</p>
+      <p><b>solved-jepa-robotics</b> trains a single <b>7.87M-parameter (31.1 MB) 2-frame CNN</b> end-to-end from scratch for closed-loop multi-simulator robotic control directly from raw <code>128&times;128</code> RGB pixels. One shared 0.78M 3-slot 4-layer CNN with per-task FiLM, a shared 0.75M 512-wide MLP base, and 35.8K low-rank parameters per task unify manipulation and control across 6 heterogeneous physics engines.</p>
+      <p>During training only, Tangent-Bundle &Delta;z Action-Conditioned JEPA, SIGReg isotropic demand shaping, and SADL supply&ndash;demand rank guarding (0.64M auxiliary parameters, discarded at export for zero inference overhead) prevent representation collapse across tasks and DAgger rounds. Paired with per-task unit-variance normalization, shock-free auxiliary warm-starting, curated 50/50 DAgger sampling, and DrQ-off sub-pixel cooldown, our single 31.1 MB checkpoint reaches <b>74.7% closed-loop success across 92 official benchmark tasks</b> (<code>+32.7pp</code> over baseline CNN), achieving <b>100%</b> on Isaac Lab AutoMate Assembly and Open-Drawer-OpenArm, <b>95.3%</b> on Forge NutThread, <b>94.0%</b> across 41 Meta-World tasks, <b>100%</b> on robosuite Lift-UR5e, and <b>99.2% / 98.4% / 97.7%</b> on ManiSkill3 PullCube / PushCube / PickCubeWidowX.</p>
     </div>
   </section>
 
   <section id="video">
     <h2>Closed-Loop Robotic Arm Rollouts (Single 7.87M Policy)</h2>
     <figure>
-      <video controls preload="metadata" playsinline loop poster="static/images/rollout_poster.jpg">
-        <source src="static/videos/solved_jepa_rollouts.mp4" type="video/mp4">
+      <video controls preload="metadata" playsinline loop poster="static/images/rollout_poster.jpg?v=3">
+        <source src="static/videos/solved_jepa_rollouts.mp4?v=3" type="video/mp4">
       </video>
-      <figcaption><b>Real closed-loop robotic-arm manipulation rollouts of our unified 7.87M No-DINO CNN (v2 DAgger R1) across 9 flagship tasks and 5 distinct robot arms</b> (Franka, OpenArm, Sawyer, Panda, WidowX, and UR5e across Isaac Lab, Meta-World, ManiSkill3, and robosuite). Every trajectory is directly decoded from closed-loop rollouts driven by our single 31.1 MB policy from <code>128&times;128</code> RGB pixels with zero privileged object state.</figcaption>
+      <figcaption><b>Real closed-loop robotic-arm manipulation rollouts of our unified 7.87M scratch-trained CNN across 9 flagship environments and diverse robot arms</b> (Franka, OpenArm, Sawyer, Panda, and Kinova3/UR5e across Isaac Lab, Meta-World, ManiSkill3, and robosuite). Every clip is decoded at natural playback speed directly from closed-loop rollouts driven by our single 31.1 MB checkpoint from <code>128&times;128</code> RGB pixels.</figcaption>
     </figure>
   </section>
 
   <section id="benchmarks">
     <h2>Closed-Loop Benchmarks (92 Official Environments)</h2>
-    <p class="note" style="text-align:center; max-width:860px; margin:0 auto 18px;">At-a-glance progression across all 6 physics simulators. Every bar and table row is evaluated in closed loop from the exact same <b>7.87M No-DINO checkpoint</b>.</p>
+    <p class="note" style="text-align:center; max-width:860px; margin:0 auto 18px;">Closed-loop progression across all 6 physics simulators. Every bar and table row is executed by the exact same <b>7.87M unified visual CNN checkpoint</b>.</p>
 
     <figure style="margin-bottom: 26px;">
-      <img src="static/images/benchmark_overview.svg" alt="At-a-glance Closed-Loop Success Rate Bar Chart Across 6 Physics Simulators">
+      <img src="static/images/benchmark_overview.svg?v=3" alt="At-a-glance Closed-Loop Success Rate Bar Chart Across 6 Physics Simulators">
     </figure>
 
-    <h3>Table 1. Multi-Simulator Summary (v1 R0 &rarr; v2 R0 &rarr; v2 DAgger R1)</h3>
+    <h3>Table 1. Multi-Simulator Summary (Baseline CNN &rarr; Solved-JEPA BC &rarr; Solved-JEPA DAgger)</h3>
     <div class="table-wrap">
       <table>
         <thead>
@@ -156,10 +156,10 @@
             <th>Simulator</th>
             <th>Tasks</th>
             <th>State Teacher</th>
-            <th>v1 R0</th>
-            <th>v2 R0 (BC)</th>
-            <th>v2 DAgger R1</th>
-            <th>Gain (v1&rarr;v2 R1)</th>
+            <th>Baseline CNN</th>
+            <th>Solved-JEPA BC</th>
+            <th>Solved-JEPA DAgger</th>
+            <th>Gain vs Baseline</th>
             <th>&ge; 90%</th>
             <th>&ge; 80%</th>
             <th>100%</th>
@@ -197,10 +197,10 @@
             <th>Environment</th>
             <th>Simulator</th>
             <th>Teacher</th>
-            <th>v1 R0</th>
-            <th>v2 R0 (BC)</th>
-            <th>v2 DAgger R1</th>
-            <th>&Delta; (R0&rarr;R1)</th>
+            <th>Baseline CNN</th>
+            <th>Solved-JEPA BC</th>
+            <th>Solved-JEPA DAgger</th>
+            <th>&Delta; (BC&rarr;DAgger)</th>
           </tr>
         </thead>
         <tbody id="env-tbody">
@@ -215,10 +215,10 @@
     <div class="parts">
       <div class="part"><b>2-Frame Shared CNN + FiLM</b><span>Stacks <code>(t&minus;stride, t)</code> RGB frames (+2.6K params) through one 0.78M 4-layer Conv + GroupNorm + SpatialSoftmax backbone, with lightweight per-task visual FiLM (&lt;0.6K/task) adapting features across diverse simulators.</span></div>
       <div class="part"><b>Training-Only Solved-JEPA</b><span>Tangent-Bundle &Delta;z AC-JEPA cancels static camera backgrounds by predicting latent action transitions, while SIGReg + SADL maintain encoder effective rank at <code>149&ndash;163</code>. All 0.64M aux heads are stripped at export.</span></div>
-      <div class="part"><b>Compact Low-Rank Task Head</b><span>All tasks share one 3&times;512 MLP base and down-projections <code>B</code>, differing only by compact low-rank task deltas (<code>35.8K</code>/task at <code>r=32</code>), paired with shock-free DAgger warm-start and DrQ-off sub-pixel cooldown.</span></div>
+      <div class="part"><b>Compact Low-Rank Task Head</b><span>All tasks share one 3&times;512 MLP base and down-projections <code>B</code>, specializing per task with compact low-rank deltas (<code>35.8K</code>/task at <code>r=32</code>), paired with shock-free DAgger warm-start and DrQ-off sub-pixel cooldown.</span></div>
     </div>
     <figure>
-      <img src="static/images/architecture.svg" alt="solved-jepa-robotics architecture diagram">
+      <img src="static/images/architecture.svg?v=3" alt="solved-jepa-robotics architecture diagram">
     </figure>
   </section>
 
@@ -227,7 +227,7 @@
     <div class="bib">
       <button class="copy" onclick="navigator.clipboard.writeText(document.getElementById('bibtext').innerText).then(()=>{this.textContent='Copied';setTimeout(()=>this.textContent='Copy',1500)})">Copy</button>
 <pre id="bibtext">@misc{li2026solvedjeparobotics,
-  title  = {solved-jepa-robotics: One 7.87M No-DINO CNN Across 6 Physics Simulators},
+  title  = {solved-jepa-robotics: One 7.87M End-to-End CNN Across 6 Physics Simulators},
   author = {Li, Wenzhen},
   year   = {2026},
   url    = {https://github.com/primorLee/solved-jepa-robotics}
